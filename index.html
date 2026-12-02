@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MonEntreprise – Solutions simples et efficaces</title>
+  <meta name="description" content="MonEntreprise vous accompagne avec des services de qualité. Découvrez nos prestations et contactez-nous.">
+  <style>
+    :root {
+      --primaire: #2563eb;
+      --primaire-fonce: #1e40af;
+      --texte: #1f2937;
+      --texte-doux: #6b7280;
+      --fond: #ffffff;
+      --fond-alt: #f5f7fa;
+      --bordure: #e5e7eb;
+      --rayon: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texte); background: var(--fond); line-height: 1.6;
+    }
+    a { color: var(--primaire); text-decoration: none; }
+    .conteneur { width: 90%; max-width: 1100px; margin: 0 auto; }
+    section { padding: 90px 0; scroll-margin-top: 70px; }
+    .alt { background: var(--fond-alt); }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { font-size: 2rem; margin-bottom: 12px; text-align: center; }
+    .sous-titre { text-align: center; color: var(--texte-doux); max-width: 600px; margin: 0 auto 50px; }
+    .btn {
+      display: inline-block; background: var(--primaire); color: #fff;
+      padding: 14px 28px; border-radius: var(--rayon); font-weight: 600;
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .btn:hover { background: var(--primaire-fonce); }
+    .btn-contour { background: transparent; color: var(--primaire); border: 2px solid var(--primaire); }
+    .btn-contour:hover { background: var(--primaire); color: #fff; }
+
+    /* ===== En-tête ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--texte); }
+    .logo span { color: var(--primaire); }
+    .menu { display: flex; gap: 28px; list-style: none; }
+    .menu a { color: var(--texte); font-weight: 500; transition: color .2s; }
+    .menu a:hover { color: var(--primaire); }
+
+    /* Burger */
+    .burger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+    }
+    .burger span {
+      display: block; width: 26px; height: 3px; background: var(--texte);
+      border-radius: 3px; transition: transform .3s, opacity .3s; margin: 0 auto;
+    }
+    .burger.ouvert span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.ouvert span:nth-child(2) { opacity: 0; }
+    .burger.ouvert span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    @media (max-width: 800px) {
+      .burger { display: flex; }
+      .menu {
+        position: fixed; top: 70px; right: 0; width: 100%; height: calc(100vh - 70px);
+        flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+        background: var(--fond); transform: translateX(100%); transition: transform .3s ease;
+      }
+      .menu.ouvert { transform: translateX(0); }
+      .menu a { font-size: 1.3rem; }
+    }
+
+    /* ===== Accueil ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); padding-top: 70px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 20px; }
+    .hero h1 span { color: var(--primaire); }
+    .hero p { font-size: 1.2rem; color: var(--texte-doux); max-width: 620px; margin: 0 auto 35px; }
+    .hero-boutons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== Grilles ===== */
+    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+    .carte {
+      background: var(--fond); border: 1px solid var(--bordure); border-radius: var(--rayon);
+      padding: 30px; transition: transform .2s, box-shadow .2s;
+    }
+    .carte:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.06); }
+    .icone {
+      width: 50px; height: 50px; border-radius: 10px; background: #eff6ff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px;
+    }
+    .carte h3 { margin-bottom: 10px; }
+    .carte p { color: var(--texte-doux); }
+
+    /* ===== À propos ===== */
+    .apropos { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .apropos-visuel {
+      background: linear-gradient(135deg, var(--primaire), #60a5fa);
+      border-radius: var(--rayon); aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 4rem;
+    }
+    .apropos h2 { text-align: left; }
+    .apropos p { color: var(--texte-doux); margin-bottom: 15px; }
+    .chiffres { display: flex; gap: 35px; margin-top: 25px; flex-wrap: wrap; }
+    .chiffres strong { display: block; font-size: 2rem; color: var(--primaire); }
+    .chiffres span { color: var(--texte-doux); font-size: .9rem; }
+    @media (max-width: 800px) { .apropos { grid-template-columns: 1fr; } }
+
+    /* ===== Avis ===== */
+    .avis .etoiles { color: #f59e0b; margin-bottom: 12px; }
+    .avis .auteur { margin-top: 15px; font-weight: 600; color: var(--texte); }
+
+    /* ===== FAQ ===== */
+    .faq { max-width: 750px; margin: 0 auto; }
+    details {
+      background: var(--fond); border: 1px solid var(--bordure); border-radius: var(--rayon);
+      padding: 20px 25px; margin-bottom: 12px;
+    }
+    summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    summary::after { content: "+"; font-size: 1.3rem; color: var(--primaire); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; color: var(--texte-doux); }
+
+    /* ===== Contact ===== */
+    .contact { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+    .infos div { margin-bottom: 22px; }
+    .infos strong { display: block; margin-bottom: 4px; }
+    .infos p { color: var(--texte-doux); }
+    form { display: grid; gap: 15px; }
+    input, textarea {
+      width: 100%; padding: 14px; border: 1px solid var(--bordure); border-radius: var(--rayon);
+      font: inherit; transition: border-color .2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primaire); }
+    textarea { min-height: 140px; resize: vertical; }
+    .rgpd { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--texte-doux); }
+    .rgpd input { width: auto; margin-top: 4px; }
+    #message-form { font-weight: 600; color: #16a34a; }
+    @media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }
+
+    /* ===== Pages légales ===== */
+    .legal { max-width: 800px; margin: 0 auto; }
+    .legal h3 { margin: 25px 0 8px; }
+    .legal p { color: var(--texte-doux); }
+
+    /* ===== Pied de page ===== */
+    footer { background: #111827; color: #d1d5db; padding: 50px 0 25px; }
+    .footer-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+    footer h4 { color: #fff; margin-bottom: 12px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 8px; }
+    footer a { color: #d1d5db; }
+    footer a:hover { color: #fff; }
+    .copyright { border-top: 1px solid #374151; padding-top: 20px; text-align: center; font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header>
+    <nav class="conteneur nav">
+      <a href="#accueil" class="logo">Mon<span>Entreprise</span></a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <div class="conteneur">
+        <h1>Des solutions <span>simples</span> pour vos projets</h1>
+        <p>Nous accompagnons particuliers et professionnels avec un service de qualité, transparent et sur mesure.</p>
+        <div class="hero-boutons">
+          <a href="#contact" class="btn">Demander un devis</a>
+          <a href="#services" class="btn btn-contour">Nos services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section id="apropos">
+      <div class="conteneur apropos">
+        <div class="apropos-visuel">🏢</div>
+        <div>
+          <h2>Qui sommes-nous ?</h2>
+          <p>Fondée en 2015, MonEntreprise réunit une équipe passionnée qui met son expertise au service de ses clients.</p>
+          <p>Notre mission : vous offrir un accompagnement clair, des délais respectés et des résultats concrets.</p>
+          <div class="chiffres">
+            <div><strong>10+</strong><span>ans d'expérience</span></div>
+            <div><strong>500+</strong><span>clients satisfaits</span></div>
+            <div><strong>98%</strong><span>de recommandations</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="alt" id="services">
+      <div class="conteneur">
+        <h2>Nos services</h2>
+        <p class="sous-titre">Des prestations pensées pour répondre précisément à vos besoins.</p>
+        <div class="grille">
+          <div class="carte"><div class="icone">💡</div><h3>Conseil</h3><p>Analyse de vos besoins et recommandations personnalisées.</p></div>
+          <div class="carte"><div class="icone">⚙️</div><h3>Réalisation</h3><p>Mise en œuvre de vos projets de A à Z avec rigueur.</p></div>
+          <div class="carte"><div class="icone">🤝</div><h3>Accompagnement</h3><p>Suivi régulier et assistance réactive après la livraison.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AVIS ===== -->
+    <section id="avis">
+      <div class="conteneur">
+        <h2>Ils nous font confiance</h2>
+        <p class="sous-titre">Ce que nos clients disent de nous.</p>
+        <div class="grille avis">
+          <div class="carte"><div class="etoiles">★★★★★</div><p>« Équipe à l'écoute, travail impeccable et délais respectés. »</p><p class="auteur">Sophie L.</p></div>
+          <div class="carte"><div class="etoiles">★★★★★</div><p>« Très professionnel, je recommande sans hésiter. »</p><p class="auteur">Marc D.</p></div>
+          <div class="carte"><div class="etoiles">★★★★★</div><p>« Un accompagnement clair du début à la fin. »</p><p class="auteur">Claire B.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="alt" id="faq">
+      <div class="conteneur">
+        <h2>Questions fréquentes</h2>
+        <p class="sous-titre">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+        <div class="faq">
+          <details><summary>Le devis est-il gratuit ?</summary><p>Oui, tous nos devis sont gratuits et sans engagement.</p></details>
+          <details><summary>Quels sont vos délais ?</summary><p>Ils dépendent du projet ; nous vous donnons une estimation précise dès le premier échange.</p></details>
+          <details><summary>Quelles zones couvrez-vous ?</summary><p>Nous intervenons dans toute la France, en présentiel ou à distance.</p></details>
+          <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Virement, carte bancaire et chèque.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="conteneur">
+        <h2>Contactez-nous</h2>
+        <p class="sous-titre">Une question, un projet ? Nous vous répondons sous 24 h.</p>
+        <div class="contact">
+          <div class="infos">
+            <div><strong>📍 Adresse</strong><p>12 rue Exemple, 75000 Paris</p></div>
+            <div><strong>📞 Téléphone</strong><p><a href="tel:+33100000000">01 00 00 00 00</a></p></div>
+            <div><strong>✉️ E-mail</strong><p><a href="mailto:contact@monentreprise.fr">contact@monentreprise.fr</a></p></div>
+            <div><strong>🕒 Horaires</strong><p>Lun – Ven : 9 h – 18 h<br>Sam : 9 h – 12 h</p></div>
+          </div>
+          <form id="formulaire">
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Adresse e-mail" required>
+            <input type="tel" placeholder="Téléphone (facultatif)">
+            <textarea placeholder="Votre message" required></textarea>
+            <label class="rgpd">
+              <input type="checkbox" required>
+              J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="#confidentialite">politique de confidentialité</a>.
+            </label>
+            <button type="submit" class="btn">Envoyer</button>
+            <p id="message-form"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENTIONS LÉGALES ===== -->
+    <section class="alt" id="mentions">
+      <div class="conteneur legal">
+        <h2>Mentions légales</h2>
+        <h3>Éditeur du site</h3>
+        <p>MonEntreprise SAS, capital de 10 000 €, 12 rue Exemple, 75000 Paris. SIRET : 000 000 000 00000. Directeur de la publication : Jean Dupont.</p>
+        <h3>Hébergeur</h3>
+        <p>Nom de l'hébergeur, adresse, téléphone.</p>
+        <h3>Propriété intellectuelle</h3>
+        <p>L'ensemble des contenus de ce site est protégé. Toute reproduction sans autorisation est interdite.</p>
+      </div>
+    </section>
+
+    <!-- ===== CONFIDENTIALITÉ ===== -->
+    <section id="confidentialite">
+      <div class="conteneur legal">
+        <h2>Politique de confidentialité</h2>
+        <h3>Données collectées</h3>
+        <p>Nous collectons uniquement les données fournies via le formulaire de contact (nom, e-mail, téléphone, message).</p>
+        <h3>Utilisation</h3>
+        <p>Ces données servent exclusivement à répondre à votre demande et ne sont jamais cédées à des tiers.</p>
+        <h3>Vos droits</h3>
+        <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à contact@monentreprise.fr.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer>
+    <div class="conteneur">
+      <div class="footer-grille">
+        <div><h4>MonEntreprise</h4><p>Des solutions simples et efficaces depuis 2015.</p></div>
+        <div><h4>Navigation</h4><ul>
+          <li><a href="#accueil">Accueil</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+        </ul></div>
+        <div><h4>Légal</h4><ul>
+          <li><a href="#mentions">Mentions légales</a></li><li><a href="#confidentialite">Confidentialité</a></li>
+        </ul></div>
+        <div><h4>Suivez-nous</h4><ul>
+          <li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li>
+        </ul></div>
+      </div>
+      <p class="copyright">© <span id="annee"></span> MonEntreprise – Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Menu burger
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const ouvert = menu.classList.toggle('ouvert');
+      burger.classList.toggle('ouvert');
+      burger.setAttribute('aria-expanded', ouvert);
+      document.body.style.overflow = ouvert ? 'hidden' : '';
+    });
+    // Fermer le menu au clic sur un lien
+    menu.querySelectorAll('a').forEach(lien => lien.addEventListener('click', () => {
+      menu.classList.remove('ouvert');
+      burger.classList.remove('ouvert');
+      burger.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    }));
+    // Formulaire (démo)
+    document.getElementById('formulaire').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('message-form').textContent = 'Merci ! Votre message a bien été envoyé.';
+      e.target.reset();
+    });
+    // Année automatique
+    document.getElementById('annee').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
